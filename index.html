@@ -91,18 +91,53 @@
             filter: drop-shadow(0 0 5px rgba(255, 0, 0, 0.7));
         }
 
-        .blood-drop {
-            position: absolute;
-            top: 15px;
-            right: 20px;
-            font-size: 2rem;
-            color: #ff0033;
-            animation: bloodDrip 2s infinite;
+        .image-template::before {
+            content: "V1";
+            color: #000;
+            font-weight: 900;
+            font-size: 1.2rem;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+            z-index: 2;
         }
 
-        @keyframes bloodDrip {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(5px); }
+        .image-template::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent 30%,
+                rgba(255, 255, 255, 0.1) 50%,
+                transparent 70%
+            );
+            animation: shine 3s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 
+                    0 0 15px rgba(255, 0, 0, 0.7),
+                    inset 0 0 10px rgba(255, 0, 0, 0.3);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 
+                    0 0 25px rgba(255, 0, 0, 0.9),
+                    inset 0 0 15px rgba(255, 0, 0, 0.5);
+            }
+        }
+
+        @keyframes shine {
+            0% {
+                transform: translateX(-100%) translateY(-100%) rotate(45deg);
+            }
+            100% {
+                transform: translateX(100%) translateY(100%) rotate(45deg);
+            }
         }
 
         .chat-container {
@@ -416,13 +451,6 @@
             text-transform: uppercase;
         }
 
-        .ultrakill-fact {
-            border-left: 3px solid #ff0033;
-            padding-left: 10px;
-            margin: 10px 0;
-            font-style: italic;
-        }
-
         .api-info {
             margin-top: 10px;
             font-size: 0.8rem;
@@ -442,27 +470,20 @@
                 font-size: 1.5rem;
             }
 
-            .ultrakill-logo, .blood-drop {
+            .ultrakill-logo, .image-template {
                 font-size: 1.5rem;
                 top: 18px;
+            }
+
+            .image-template {
+                width: 40px;
+                height: 40px;
             }
 
             .api-key-form {
                 flex-direction: column;
             }
         }
-
-        .rank-indicator {
-            display: inline-block;
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            margin-right: 5px;
-        }
-
-        .rank-p { background: #ffd700; }
-        .rank-s { background: #c0c0c0; }
-        .rank-a { background: #cd7f32; }
 
         .code-block {
             background-color: #0a0a0a;
@@ -482,10 +503,10 @@
 <body>
     <div class="container">
         <div class="header">
-            <div class="ultrakill-logo">ULTRA-BOT</div>
+            <div class="ultrakill-logo"></div>
             <h1>ULTRA-BOT - Assistente ULTRAKILL</h1>
             <p>Sistema de consulta sobre o jogo ULTRAKILL - MACHINE</p>
-            <div class="blood-drop">💧</div>
+            <div class="image-template"></div>
         </div>
 
         <div class="chat-container">
